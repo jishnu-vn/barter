@@ -1,0 +1,15 @@
+*.sqlite
+*.sqlite-*
+*.db
+*.log
+*.tmp
+*.zip
+*.bundle
+*.pem
+*.key
+.env*
+node_modules/
+backend/target/
+.idea/
+.vscode/
+.DS_Store

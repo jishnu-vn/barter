@@ -1,0 +1,109 @@
+let mutual = []
+let hiddenItems = new Set(),
+  reports = [],
+  activityType = 'All',
+  recent = []
+let reviews = []
+let city = '',
+  min = '',
+  max = '',
+  sort = 'Newest',
+  pendingPreferences = 0,
+  preferenceQueue = Promise.resolve()
+data.searches ??= []
+const shared = online
+let user = '',
+  profileCity = '',
+  catalog = []
+let seq = 0
+async function syncDemo(payload, back = null) {
+  const ticket = ++seq
+  try {
+    const response = await fetch('/api', {
+      method: payload ? 'POST' : 'GET',
+      headers: { 'X-Barter': '1', 'X-Profile': user },
+      body: payload ? JSON.stringify(payload) : undefined,
+    })
+    if (ticket !== seq) return
+    if (response.status === 401) {
+      if (user) return location.reload()
+      return accountScreen()
+    }
+    if (!response.ok) {
+      alert(await response.text())
+      modal.close()
+      if (payload) return syncDemo()
+      return
+    }
+    const state = await response.json()
+    if (ticket !== seq) return
+    if (user && user !== state.profile.username) return location.reload()
+    user = state.profile.username
+    profileCity = state.profile.city
+    hiddenItems = new Set(state.hidden || [])
+    reports = state.reports || []
+    mutual = state.mutual || []
+    recent = JSON.parse(localStorage.getItem('recent-' + user) || '[]')
+    savedKey = 'account-saved-' + user
+    if (!pendingPreferences) {
+      data.saved = state.saved || []
+      data.searches = state.searches || []
+      const old = JSON.parse(localStorage.getItem(savedKey) || '[]')
+      if (old.length) {
+        const missing = old.filter(
+          (id) => !data.saved.includes(id) && state.items.some((x) => x.id === id && !x.taken),
+        )
+        if (!missing.length) localStorage.removeItem(savedKey)
+        else
+          for (const id of missing)
+            queuePreference({ action: 'favorite', id, on: true, migrate: true })
+      }
+    }
+    $('profile').textContent = '@' + user
+    document.querySelector('header').hidden = false
+    document.querySelector('.toolbar').style.display = ''
+    catalog = state.items.map((x) => ({ ...sample[x.id], ...x, mine: x.owner === user }))
+    data.mine = catalog.filter((x) => x.mine && !x.taken)
+    reviews = state.reviews || []
+    data.offers = state.offers
+    if (view !== 'Offers') pollAlerts()
+    if (!catalog.length && view === 'Explore items')
+      $('status').textContent = 'List the first item in this marketplace.'
+    if (payload) {
+      modal.close()
+      if (['hide', 'restore', 'report'].includes(payload.action)) {
+        render()
+        $('status').textContent =
+          payload.action === 'report'
+            ? 'Report saved for local review. Listing hidden.'
+            : payload.action === 'hide'
+              ? 'Listing hidden. Restore it from your dashboard.'
+              : 'Listing restored.'
+      } else if (back !== null) {
+        render()
+        offer(back)
+      } else page(['list', 'edit', 'unlist'].includes(payload.action) ? 'My items' : 'Offers')
+    } else render()
+  } catch (e) {
+    $('status').textContent = 'Server unavailable. Refresh to retry.'
+  }
+}
+if (shared) {
+  document.querySelector('footer').textContent =
+    'Local accounts on this computer. Payments are simulated.'
+  document.querySelector('header').hidden = true
+  document.querySelector('.toolbar').style.display = 'none'
+  document
+    .querySelector('.logo')
+    .insertAdjacentHTML('afterend', '<button id="profile" onclick="accountScreen()"></button>')
+  $('profile').title = 'My dashboard'
+  $('profile').onclick = () => {
+    page('Dashboard')
+    syncDemo()
+  }
+  window.addEventListener('focus', () => {
+    if (user && !modal.open) syncDemo()
+  })
+  syncDemo()
+} else render()
+if (shared) setInterval(() => pollAlerts(), 5000)

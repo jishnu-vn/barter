@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  /><title>Barter · Marketplace</title>
+  <!-- runtime -->
+  <script src="web/theme.js"></script>
+  <link rel="stylesheet" href="web/styles.css" />
+  <body>
+    <header>
+      <div class="bar">
+        <span class="logo">⇄ barter</span
+        ><input
+          type="search"
+          id="search"
+          maxlength="120"
+          aria-label="Search items"
+          placeholder="Search for items or a city"
+        />
+        <div id="actions">
+          <button onclick="home()">Explore</button><button onclick="page('Saved')">Saved</button
+          ><button onclick="page('Offers')">
+            Activity<span id="unread" aria-live="polite"></span></button
+          ><button onclick="page('My items')">My items</button>
+        </div>
+        <button class="primary" onclick="listItem()">+ List an item</button>
+      </div>
+      <nav id="cats"></nav>
+    </header>
+    <main>
+      <div class="row toolbar">
+        <h1 id="heading"></h1>
+        <button id="filter" class="outline" onclick="filters()">Filters</button
+        ><button class="outline" id="mode" onclick="toggleMode()">Swipe</button>
+      </div>
+      <div id="discovery"></div>
+      <p id="status" role="status"></p>
+      <section id="results"></section>
+      <footer>Barter · Local demo with sample listings. Your changes stay in this browser.</footer>
+    </main>
+    <dialog id="modal">
+      <div class="row">
+        <h2 id="titleText"></h2>
+        <button aria-label="Close" onclick="modal.close()">✕</button>
+      </div>
+      <div id="content"></div>
+    </dialog>
+    <script src="web/catalog.js"></script>
+    <script src="web/offers.js"></script>
+    <script src="web/messages.js"></script>
+    <script src="web/listings.js"></script>
+    <script src="web/discovery.js"></script>
+    <script src="web/dashboard.js"></script>
+    <script src="web/fulfillment.js"></script>
+    <script src="demo.js"></script>
+  </body>
+</html>

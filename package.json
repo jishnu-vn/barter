@@ -1,0 +1,13 @@
+{
+  "name": "barter-marketplace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Peer-to-peer marketplace with reciprocal category matching and transactional trade reservations",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "start": "node server.mjs",
+    "dev": "node --watch server.mjs",
+    "test": "node test.mjs && node http-test.mjs",
+    "test:edge": "node dashboard-test.cjs"
+  }
+}
