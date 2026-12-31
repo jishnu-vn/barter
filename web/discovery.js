@@ -41,7 +41,7 @@ function queuePreference(payload) {
   pendingPreferences++
   preferenceQueue = preferenceQueue.then(async () => {
     try {
-      const response = await fetch('/preferences', {
+      const response = await marketFetch('/preferences', {
         method: 'POST',
         headers: { 'X-Barter': '1', 'X-Profile': user },
         body: JSON.stringify(payload),

@@ -1,0 +1,8 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "buildCommand": "node cloud/test.mjs --remote && node cloud/build.mjs",
+  "regions": [
+    "bom1"
+  ]
+}

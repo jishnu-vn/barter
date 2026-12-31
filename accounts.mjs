@@ -3,12 +3,12 @@ import { promisify } from 'node:util'
 
 const derive = promisify(scrypt)
 const hash = (token) => createHash('sha256').update(token).digest('hex')
+const attempts = new Map()
 export function accounts(db) {
   db.exec(`CREATE TABLE IF NOT EXISTS accounts(
   username TEXT PRIMARY KEY COLLATE NOCASE, city TEXT, salt TEXT, digest BLOB);
  CREATE TABLE IF NOT EXISTS sessions(
   id TEXT PRIMARY KEY, username TEXT REFERENCES accounts(username), expires INTEGER);`)
-  const attempts = new Map()
   function identify(req) {
     const token = req.headers.cookie?.match(/(?:^|; *)barter=([a-f0-9]{64})(?:;|$)/)?.[1]
     if (!token) return
@@ -57,6 +57,7 @@ export function accounts(db) {
     const key = username.toLowerCase()
     const recent = (attempts.get(key) || []).filter((n) => n > Date.now() - 60000)
     if (recent.length >= 6) throw Error('Try again in one minute.')
+    if (attempts.size >= 5000) attempts.delete(attempts.keys().next().value)
     attempts.set(key, [...recent, Date.now()])
     let row = db.prepare('SELECT * FROM accounts WHERE username=?').get(username)
     const salt = row?.salt || randomBytes(16).toString('hex')

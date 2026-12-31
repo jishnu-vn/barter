@@ -261,3 +261,7 @@ const canSwap = (x) => x.mode !== modes[1]
 const terms = (x) =>
   canBuy(x) ? money(x.price) + (canSwap(x) ? ' or exchange' : ' · Buy only') : 'Exchange only'
 let intent = ''
+
+function marketFetch(path, options) {
+  return fetch(window.hostedBeta ? '/api/market?route=' + encodeURIComponent(path) : path, options)
+}

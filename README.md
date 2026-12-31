@@ -2,7 +2,11 @@
 
 A peer-to-peer marketplace for buying, selling and exchanging items. Two people can propose a swap, negotiate a cash difference and coordinate a handover in the same trade.
 
-[**Try the live demo**](https://barter-jishnu-vn.vercel.app/) · Select **Try a swap** to review a sample offer. No sign-in required. This browser-only preview uses sample data and simulated payments. Run the local app below for multi-user trading and messaging.
+[**Try the live demo**](https://barter-jishnu-vn.vercel.app/) · Select **Try a swap** to review a sample offer. No sign-in required. This browser-only preview uses sample data and simulated payments.
+
+[**Open the shared beta**](https://barter-jishnu-vn.vercel.app/live.html) to create an account, post a listing and negotiate with a second account in a private window. Use test details and a unique password. Listings are visible to all members. No money changes hands.
+
+The low-traffic beta runs the Node app on Vercel. Each request uses a temporary SQLite copy from private Blob storage. Writes check the snapshot version before publishing. Concurrent changes can require a retry, even for unrelated listings. Photos are limited to 2 MB combined per listing. For a larger deployment, move photos out of SQLite and use a transactional database service. The local database stays on your machine.
 
 ![Barter marketplace with eight illustrated sample listings](docs/light.png)
 

@@ -25,7 +25,7 @@ function chat(key) {
     busy = true
     if (text) input.readOnly = true
     try {
-      const response = await fetch('/messages', {
+      const response = await marketFetch('/messages', {
         method: 'POST',
         headers: { 'X-Barter': '1', 'X-Profile': user },
         body: JSON.stringify({ key, after, text }),
@@ -83,7 +83,7 @@ function chat(key) {
   const timer = setInterval(() => {
     if (!modal.open || !log.isConnected) clearInterval(timer)
     else if (!document.hidden) refresh()
-  }, 2500)
+  }, window.hostedBeta ? 8000 : 2500)
   refresh()
   input.focus()
 }
@@ -106,6 +106,10 @@ function accountScreen(action = 'login') {
  <button type="button" id="alternate">${editing ? 'Sign out' : register ? 'Back to sign in' : 'Create account'}</button></form>`
   const form = $('accountForm')
   if (!editing) {
+    if (window.hostedBeta) {
+      form.insertAdjacentHTML('afterbegin', '<small>Shared beta &middot; <a style="color:var(--accent)" href="/">Try the demo without signing in</a></small>')
+      form.querySelector('h2').insertAdjacentHTML('afterend', '<p>Use a unique password and test details. Listings are shared with other members. Avoid personal information. Payments are simulated.</p>')
+    }
     form.insertAdjacentHTML('beforeend', themeSelect())
     applyTheme()
   }
@@ -123,7 +127,7 @@ function accountScreen(action = 'login') {
     const buttons = form.querySelectorAll('button')
     buttons.forEach((b) => (b.disabled = true))
     try {
-      const res = await fetch('/account', {
+      const res = await marketFetch('/account', {
         method: 'POST',
         headers: { 'X-Barter': '1', 'X-Profile': user },
         body: JSON.stringify({ action, ...Object.fromEntries(new FormData(form)) }),
@@ -143,7 +147,7 @@ async function pollAlerts(force = false, through, read) {
   if (!user || (document.hidden && !through)) return
   const ticket = ++alertTicket
   try {
-    const res = await fetch('/alerts', {
+    const res = await marketFetch('/alerts', {
       method: 'POST',
       headers: { 'X-Barter': '1', 'X-Profile': user },
       body: JSON.stringify({ through, read }),

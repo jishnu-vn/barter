@@ -34,6 +34,8 @@ function setupPhotos(back) {
     $('photoError').textContent = ''
     try {
       if (!files.length || files.length > 5) throw Error('Choose one to five photos.')
+      if (window.hostedBeta && files.reduce((sum, f) => sum + f.size, 0) > 2000000)
+        throw Error('Choose up to 2 MB of photos in total for the shared beta.')
       const images = await Promise.all(
         files.map(async (file) => {
           if (file.size > 1000000 || !['image/jpeg', 'image/png', 'image/webp'].includes(file.type))
@@ -138,7 +140,7 @@ async function showListing(x, actions) {
   try {
     let extras = x.extras
     if (shared) {
-      const res = await fetch('/gallery/' + x.id)
+      const res = await marketFetch('/gallery/' + x.id)
       if (!res.ok) throw Error()
       extras = await res.json()
     }

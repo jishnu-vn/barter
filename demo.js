@@ -19,7 +19,7 @@ let seq = 0
 async function syncDemo(payload, back = null) {
   const ticket = ++seq
   try {
-    const response = await fetch('/api', {
+    const response = await marketFetch('/api', {
       method: payload ? 'POST' : 'GET',
       headers: { 'X-Barter': '1', 'X-Profile': user },
       body: payload ? JSON.stringify(payload) : undefined,
@@ -90,7 +90,7 @@ async function syncDemo(payload, back = null) {
 }
 if (shared) {
   document.querySelector('footer').textContent =
-    'Local accounts on this computer. Payments are simulated.'
+    window.hostedBeta ? 'Shared beta. Use test data only. Payments are simulated.' : 'Local accounts on this computer. Payments are simulated.'
   document.querySelector('header').hidden = true
   document.querySelector('.toolbar').style.display = 'none'
   document
@@ -109,6 +109,7 @@ if (shared) {
   const bar=document.createElement('aside')
   bar.id='previewBar'
   bar.innerHTML='<span><b>Interactive demo</b> · Changes stay in this browser.</span><button id="trySwap">Try a swap</button><button id="resetDemo">Reset demo</button><a href="https://github.com/jishnu-vn/barter" target="_blank" rel="noopener">Source code ↗</a>'
+  if (window.barterBetaAvailable) bar.insertAdjacentHTML('beforeend', '<a href="/live.html">Shared beta &rarr;</a>')
   document.querySelector('main').prepend(bar)
   $('trySwap').onclick=()=>{
     const x=sample.find(item=>canSwap(item)&&!sold(item.id))
@@ -127,4 +128,4 @@ if (shared) {
   }
   render()
 }
-if (shared) setInterval(() => pollAlerts(), 5000)
+if (shared) setInterval(() => pollAlerts(), window.hostedBeta ? 30000 : 5000)
