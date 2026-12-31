@@ -83,7 +83,7 @@ async function syncDemo(payload, back = null) {
         render()
         offer(back)
       } else page(['list', 'edit', 'unlist'].includes(payload.action) ? 'My items' : 'Offers')
-    } else render()
+     } else render()
   } catch (e) {
     $('status').textContent = 'Server unavailable. Refresh to retry.'
   }
@@ -105,5 +105,26 @@ if (shared) {
     if (user && !modal.open) syncDemo()
   })
   syncDemo()
-} else render()
+} else {
+  const bar=document.createElement('aside')
+  bar.id='previewBar'
+  bar.innerHTML='<span><b>Interactive demo</b> · Changes stay in this browser.</span><button id="trySwap">Try a swap</button><button id="resetDemo">Reset demo</button><a href="https://github.com/jishnu-vn/barter" target="_blank" rel="noopener">Source code ↗</a>'
+  document.querySelector('main').prepend(bar)
+  $('trySwap').onclick=()=>{
+    const x=sample.find(item=>canSwap(item)&&!sold(item.id))
+    if(!x)return openPanel('All sample items sold','Reset the demo to try another swap.')
+    if(!data.mine.some(item=>item.id===99)){
+      data.mine.push({...sample[6],mine:true,id:99,name:'My reading lamp',mode:'Exchange only',price:0,delivery:'Both'})
+      if(!persist()){data.mine.pop();return}
+    }
+    offer(x.id,{give:99,payer:'You pay',amount:500,method:methods(x)[0]})
+  }
+  $('resetDemo').onclick=()=>{
+    if(confirm('Remove your demo listings, offers, saved items and searches from this browser?')){
+      localStorage.removeItem('barter-v1')
+      location.reload()
+    }
+  }
+  render()
+}
 if (shared) setInterval(() => pollAlerts(), 5000)

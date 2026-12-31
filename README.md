@@ -2,6 +2,8 @@
 
 A peer-to-peer marketplace for buying, selling and exchanging items. Two people can propose a swap, negotiate a cash difference and coordinate a handover in the same trade.
 
+[**Try the live demo**](https://barter-jishnu-vn.vercel.app/) · Select **Try a swap** to review a sample offer. No sign-in required. This browser-only preview uses sample data and simulated payments. Run the local app below for multi-user trading and messaging.
+
 ![Barter marketplace with eight illustrated sample listings](docs/light.png)
 
 [Dark theme](docs/dark.png) · [Trading API](backend/README.md) · [Architecture](docs/architecture.md) · [Feature guide](docs/guide.md)

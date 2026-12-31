@@ -718,3 +718,13 @@ summary {
   flex: none;
   margin: 0;
 }
+#previewBar {
+  display:flex; align-items:center; flex-wrap:wrap; gap:4px 14px;
+  padding:10px 0; border-bottom:1px solid var(--line,#dae5df);
+  font-size:14px;
+}
+#previewBar span {margin-right:auto}
+#previewBar button,#previewBar a {padding:6px 4px; color:var(--accent);font-weight:600}
+#previewBar a {text-decoration:none}
+#previewBar a:hover {text-decoration:underline}
+@media(max-width:600px){#previewBar span{width:100%;font-size:13px}#previewBar{justify-content:space-between}}
